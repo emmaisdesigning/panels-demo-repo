@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Northline — Bold hero</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,500;9..144,700&family=DM+Sans:wght@400;500;600&display=swap");
+    :root {
+      --ink: #0c1f18;
+      --mist: #e8f0ea;
+      --leaf: #1f6b4a;
+      --sun: #d8e86a;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "DM Sans", sans-serif;
+      color: var(--mist);
+      background:
+        linear-gradient(120deg, rgba(12,31,24,0.55), rgba(12,31,24,0.88)),
+        radial-gradient(ellipse 80% 60% at 70% 40%, #2a8f62 0%, transparent 55%),
+        linear-gradient(160deg, #0c1f18 0%, #143528 45%, #0a1812 100%);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeIn 0.8s ease both;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(18px); } to { opacity: 1; transform: none; } }
+    header {
+      padding: 1.5rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: rise 0.7s 0.1s ease both;
+    }
+    .brand {
+      font-family: "Fraunces", serif;
+      font-size: 1.55rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+    }
+    nav { display: flex; gap: 1.25rem; font-size: 0.9rem; opacity: 0.85; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      padding: 2.5rem 2rem 3.5rem;
+      max-width: 720px;
+    }
+    h1 {
+      font-family: "Fraunces", serif;
+      font-size: clamp(2.8rem, 8vw, 4.6rem);
+      line-height: 0.98;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: rise 0.8s 0.2s ease both;
+    }
+    p.lead {
+      font-size: 1.1rem;
+      line-height: 1.5;
+      max-width: 28rem;
+      opacity: 0.88;
+      margin-bottom: 1.75rem;
+      animation: rise 0.8s 0.35s ease both;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.6rem;
+      background: var(--sun);
+      color: var(--ink);
+      font-weight: 600;
+      padding: 0.85rem 1.35rem;
+      border: 0;
+      border-radius: 4px;
+      font-size: 0.95rem;
+      cursor: pointer;
+      width: fit-content;
+      animation: rise 0.8s 0.5s ease both;
+    }
+    .cta:hover { filter: brightness(1.05); }
+    .orb {
+      position: absolute;
+      width: 42vmin;
+      height: 42vmin;
+      right: -6vmin;
+      top: 18%;
+      border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #3db87a, #145c3a 60%, transparent 70%);
+      opacity: 0.55;
+      animation: float 8s ease-in-out infinite;
+      pointer-events: none;
+    }
+    @keyframes float {
+      0%, 100% { transform: translateY(0); }
+      50% { transform: translateY(-18px); }
+    }
+  </style>
+</head>
+<body>
+  <div class="orb" aria-hidden="true"></div>
+  <header>
+    <div class="brand">Northline</div>
+    <nav><span>Routes</span><span>Guides</span><span>Club</span></nav>
+  </header>
+  <main>
+    <h1>Walk farther<br />than the map.</h1>
+    <p class="lead">Trail kits and field notes for people who leave before sunrise and come back changed.</p>
+    <button class="cta" type="button">Start a route →</button>
+  </main>
+</body>
+</html>
