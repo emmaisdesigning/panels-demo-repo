@@ -3,109 +3,119 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Field & Form — Editorial</title>
+  <title>Vibe — Cool</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:ital,wght@0,400;0,700;1,400&family=Source+Sans+3:wght@400;600&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@500;600;700&family=IBM+Plex+Sans:wght@400;500;600&display=swap");
     :root {
-      --paper: #f7f2e8;
-      --ink: #1c2430;
-      --navy: #1a2a44;
-      --rule: #cfc6b4;
-      --accent: #b08d3a;
+      --bg: #0c1c24;
+      --bg-accent: #123040;
+      --ink: #e8f4f8;
+      --muted: #8fb0bd;
+      --brand: #e8f4f8;
+      --accent: #3ec9c9;
+      --cta-bg: #3ec9c9;
+      --cta-ink: #062018;
+      --nav: rgba(232,244,248,0.78);
+      --hero-glow: radial-gradient(ellipse 70% 55% at 85% 15%, rgba(62,201,201,0.2), transparent 58%);
+    
     }
     * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
     body {
-      font-family: "Source Sans 3", sans-serif;
-      background: var(--paper);
+      font-family: "IBM Plex Sans", system-ui, sans-serif;
       color: var(--ink);
-      min-height: 100vh;
-      padding: 1.75rem clamp(1rem, 4vw, 3rem) 3rem;
-      animation: fade 0.7s ease both;
+      background:
+        var(--hero-glow),
+        linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 55%);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+      animation: fadeIn 0.7s ease both;
     }
-    @keyframes fade { from { opacity: 0; } to { opacity: 1; } }
-    @keyframes slide { from { opacity: 0; transform: translateY(12px); } to { opacity: 1; transform: none; } }
-    .masthead {
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    header {
+      padding: 1.35rem 2rem;
       display: flex;
       justify-content: space-between;
-      align-items: baseline;
-      border-bottom: 2px solid var(--ink);
-      padding-bottom: 0.65rem;
-      margin-bottom: 1.5rem;
-      animation: slide 0.6s ease both;
+      align-items: center;
+      animation: rise 0.65s 0.05s ease both;
     }
-    .masthead h1 {
-      font-family: "Libre Baskerville", serif;
-      font-size: 1.65rem;
-      letter-spacing: -0.02em;
+    .brand {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--brand);
     }
-    .issue { font-size: 0.78rem; letter-spacing: 0.12em; text-transform: uppercase; color: var(--accent); font-weight: 600; }
-    .spread {
-      display: grid;
-      grid-template-columns: 1.15fr 0.85fr;
-      gap: 2rem;
-      align-items: start;
+    nav { display: flex; gap: 1.35rem; font-size: 0.9rem; color: var(--nav); }
+    nav a { color: inherit; text-decoration: none; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 2rem 3.5rem;
+      max-width: 720px;
     }
-    .hero-art {
-      aspect-ratio: 4 / 5;
-      background:
-        linear-gradient(160deg, rgba(26,42,68,0.15), transparent 40%),
-        linear-gradient(25deg, #2a3d5c 0%, #8a9bb0 45%, #d4c4a0 100%);
-      animation: slide 0.7s 0.1s ease both;
-    }
-    article { animation: slide 0.7s 0.2s ease both; }
-    .kicker {
-      font-size: 0.72rem;
-      letter-spacing: 0.14em;
-      text-transform: uppercase;
-      color: var(--accent);
-      font-weight: 600;
-      margin-bottom: 0.75rem;
-    }
-    article h2 {
-      font-family: "Libre Baskerville", serif;
-      font-size: clamp(1.8rem, 3.5vw, 2.5rem);
-      line-height: 1.15;
+    h1 {
+      font-family: "Space Grotesk", system-ui, sans-serif;
+      font-size: clamp(2.4rem, 7vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 700;
       margin-bottom: 1rem;
-      letter-spacing: -0.02em;
+      animation: rise 0.75s 0.15s ease both;
     }
-    .deck {
-      font-family: "Libre Baskerville", serif;
-      font-style: italic;
-      font-size: 1.05rem;
-      line-height: 1.45;
-      color: var(--navy);
-      margin-bottom: 1.25rem;
-      padding-bottom: 1.25rem;
-      border-bottom: 1px solid var(--rule);
+    p.lead {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      max-width: 30rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      animation: rise 0.75s 0.28s ease both;
     }
-    .body p {
-      font-size: 0.98rem;
-      line-height: 1.65;
-      margin-bottom: 0.9rem;
-      max-width: 36em;
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-weight: 600;
+      padding: 0.85rem 1.3rem;
+      border: 0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      cursor: pointer;
+      width: fit-content;
+      animation: rise 0.75s 0.4s ease both;
     }
-    @media (max-width: 720px) {
-      .spread { grid-template-columns: 1fr; }
-      .hero-art { aspect-ratio: 16 / 10; }
+    .feature {
+      margin-top: 2.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      animation: rise 0.75s 0.5s ease both;
     }
+    .feature strong { color: var(--ink); font-weight: 600; }
   </style>
 </head>
 <body>
-  <header class="masthead">
-    <h1>Field & Form</h1>
-    <span class="issue">Vol. 12 · Late summer</span>
+  <header>
+    <div class="brand">Vibe</div>
+    <nav>
+      <a href="#">Product</a>
+      <a href="#">Docs</a>
+      <a href="#">Pricing</a>
+    </nav>
   </header>
-  <div class="spread">
-    <div class="hero-art" role="img" aria-label="Abstract landscape wash"></div>
-    <article>
-      <p class="kicker">Essay</p>
-      <h2>The quiet geometry of a shoreline</h2>
-      <p class="deck">How tides teach layout better than any grid system ever printed.</p>
-      <div class="body">
-        <p>We walked the spit at low water. Lines of kelp marked yesterday’s high tide; tomorrow they would move again. Design that lasts learns the same patience.</p>
-        <p>Measure once against the horizon. Leave room for the wind. Prefer materials that weather honestly — salt, wood, type that still reads when the ink fades.</p>
-      </div>
-    </article>
-  </div>
+  <main>
+    <h1>Code at the speed of vibe</h1>
+    <p class="lead">An AI coding partner that turns rough ideas into working software — stay in flow from first sketch to ship.</p>
+    <button class="cta" type="button">Start vibing →</button>
+    <p class="feature"><strong>Agents · edits · previews</strong> — one canvas for the whole loop.</p>
+  </main>
 </body>
 </html>
