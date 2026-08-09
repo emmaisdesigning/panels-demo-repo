@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Parcel — Three-tier pricing</title>
+  <style>
+    @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+    :root {
+      --bg: #0f1218;
+      --panel: #171c26;
+      --ink: #eef1f6;
+      --muted: #9199a8;
+      --line: #2a3140;
+      --lime: #b8f04a;
+    }
+    * { box-sizing: border-box; margin: 0; }
+    body {
+      font-family: "Outfit", sans-serif;
+      background:
+        radial-gradient(ellipse 50% 40% at 50% -10%, rgba(184,240,74,0.12), transparent 60%),
+        var(--bg);
+      color: var(--ink);
+      min-height: 100vh;
+      padding: 3rem 1.5rem 4rem;
+      animation: fade 0.6s ease both;
+    }
+    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
+    @keyframes pop { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+    header { text-align: center; max-width: 480px; margin: 0 auto 2.5rem; }
+    .brand { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); font-weight: 600; margin-bottom: 0.75rem; }
+    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.03em; margin-bottom: 0.6rem; }
+    header p { color: var(--muted); line-height: 1.5; }
+    .tiers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 1rem;
+      max-width: 920px;
+      margin: 0 auto;
+    }
+    .tier {
+      background: var(--panel);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 1.5rem 1.35rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0.85rem;
+      animation: pop 0.55s ease both;
+    }
+    .tier:nth-child(1) { animation-delay: 0.1s; }
+    .tier:nth-child(2) { animation-delay: 0.2s; border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
+    .tier:nth-child(3) { animation-delay: 0.3s; }
+    .tier h2 { font-size: 1.05rem; font-weight: 600; }
+    .price { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
+    .price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
+    ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
+    li { color: var(--muted); font-size: 0.9rem; padding-left: 1.1rem; position: relative; }
+    li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--lime); }
+    .btn {
+      margin-top: 0.5rem;
+      border: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      border-radius: 8px;
+      padding: 0.7rem;
+      font: inherit;
+      font-weight: 550;
+      cursor: pointer;
+    }
+    .tier:nth-child(2) .btn { background: var(--lime); color: #12160c; border-color: transparent; }
+    @media (max-width: 720px) {
+      .tiers { grid-template-columns: 1fr; max-width: 360px; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="brand">Parcel</div>
+    <h1>Ship work, not slides</h1>
+    <p>Pick a lane. Upgrade when the team outgrows it.</p>
+  </header>
+  <div class="tiers">
+    <article class="tier">
+      <h2>Solo</h2>
+      <div class="price">$0 <span>/ mo</span></div>
+      <ul>
+        <li>1 project</li>
+        <li>Basic previews</li>
+        <li>Community support</li>
+      </ul>
+      <button class="btn" type="button">Start free</button>
+    </article>
+    <article class="tier">
+      <h2>Studio</h2>
+      <div class="price">$29 <span>/ mo</span></div>
+      <ul>
+        <li>Unlimited projects</li>
+        <li>Live panel review</li>
+        <li>Priority render</li>
+      </ul>
+      <button class="btn" type="button">Choose Studio</button>
+    </article>
+    <article class="tier">
+      <h2>Org</h2>
+      <div class="price">$89 <span>/ mo</span></div>
+      <ul>
+        <li>SSO & audit log</li>
+        <li>Shared libraries</li>
+        <li>Dedicated support</li>
+      </ul>
+      <button class="btn" type="button">Talk to us</button>
+    </article>
+  </div>
+</body>
+</html>
