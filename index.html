@@ -3,114 +3,119 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>Parcel — Three-tier pricing</title>
+  <title>Vibe — Warm</title>
   <style>
-    @import url("https://fonts.googleapis.com/css2?family=Outfit:wght@400;500;600;700&display=swap");
+    @import url("https://fonts.googleapis.com/css2?family=Libre+Baskerville:wght@400;700&family=Nunito+Sans:wght@400;500;600;700&display=swap");
     :root {
-      --bg: #0f1218;
-      --panel: #171c26;
-      --ink: #eef1f6;
-      --muted: #9199a8;
-      --line: #2a3140;
-      --lime: #b8f04a;
+      --bg: #2a1810;
+      --bg-accent: #3a2216;
+      --ink: #fff4e8;
+      --muted: #d4b59a;
+      --brand: #fff4e8;
+      --accent: #e8a05c;
+      --cta-bg: #e8a05c;
+      --cta-ink: #2a1810;
+      --nav: rgba(255,244,232,0.75);
+      --hero-glow: radial-gradient(ellipse 70% 55% at 20% 0%, rgba(232,160,92,0.22), transparent 58%);
+    
     }
     * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
     body {
-      font-family: "Outfit", sans-serif;
-      background:
-        radial-gradient(ellipse 50% 40% at 50% -10%, rgba(184,240,74,0.12), transparent 60%),
-        var(--bg);
+      font-family: "Nunito Sans", system-ui, sans-serif;
       color: var(--ink);
-      min-height: 100vh;
-      padding: 3rem 1.5rem 4rem;
-      animation: fade 0.6s ease both;
-    }
-    @keyframes fade { from { opacity: 0; transform: translateY(10px); } to { opacity: 1; transform: none; } }
-    @keyframes pop { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
-    header { text-align: center; max-width: 480px; margin: 0 auto 2.5rem; }
-    .brand { font-size: 0.8rem; letter-spacing: 0.16em; text-transform: uppercase; color: var(--lime); font-weight: 600; margin-bottom: 0.75rem; }
-    h1 { font-size: clamp(1.8rem, 4vw, 2.4rem); letter-spacing: -0.03em; margin-bottom: 0.6rem; }
-    header p { color: var(--muted); line-height: 1.5; }
-    .tiers {
-      display: grid;
-      grid-template-columns: repeat(3, 1fr);
-      gap: 1rem;
-      max-width: 920px;
-      margin: 0 auto;
-    }
-    .tier {
-      background: var(--panel);
-      border: 1px solid var(--line);
-      border-radius: 14px;
-      padding: 1.5rem 1.35rem;
+      background:
+        var(--hero-glow),
+        linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 55%);
+      min-height: 100%;
       display: flex;
       flex-direction: column;
-      gap: 0.85rem;
-      animation: pop 0.55s ease both;
+      overflow: hidden;
+      animation: fadeIn 0.7s ease both;
     }
-    .tier:nth-child(1) { animation-delay: 0.1s; }
-    .tier:nth-child(2) { animation-delay: 0.2s; border-color: var(--lime); box-shadow: 0 0 0 1px var(--lime); }
-    .tier:nth-child(3) { animation-delay: 0.3s; }
-    .tier h2 { font-size: 1.05rem; font-weight: 600; }
-    .price { font-size: 2.2rem; font-weight: 700; letter-spacing: -0.03em; }
-    .price span { font-size: 0.9rem; font-weight: 400; color: var(--muted); }
-    ul { list-style: none; display: flex; flex-direction: column; gap: 0.45rem; flex: 1; }
-    li { color: var(--muted); font-size: 0.9rem; padding-left: 1.1rem; position: relative; }
-    li::before { content: ""; position: absolute; left: 0; top: 0.45em; width: 0.45em; height: 0.45em; border-radius: 50%; background: var(--lime); }
-    .btn {
-      margin-top: 0.5rem;
-      border: 1px solid var(--line);
-      background: transparent;
-      color: var(--ink);
-      border-radius: 8px;
-      padding: 0.7rem;
-      font: inherit;
-      font-weight: 550;
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    header {
+      padding: 1.35rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: rise 0.65s 0.05s ease both;
+    }
+    .brand {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--brand);
+    }
+    nav { display: flex; gap: 1.35rem; font-size: 0.9rem; color: var(--nav); }
+    nav a { color: inherit; text-decoration: none; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 2rem 3.5rem;
+      max-width: 720px;
+    }
+    h1 {
+      font-family: "Libre Baskerville", Georgia, serif;
+      font-size: clamp(2.4rem, 7vw, 4.1rem);
+      line-height: 1.02;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: rise 0.75s 0.15s ease both;
+    }
+    p.lead {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      max-width: 30rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      animation: rise 0.75s 0.28s ease both;
+    }
+    .cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-weight: 600;
+      padding: 0.85rem 1.3rem;
+      border: 0;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
       cursor: pointer;
+      width: fit-content;
+      animation: rise 0.75s 0.4s ease both;
     }
-    .tier:nth-child(2) .btn { background: var(--lime); color: #12160c; border-color: transparent; }
-    @media (max-width: 720px) {
-      .tiers { grid-template-columns: 1fr; max-width: 360px; }
+    .feature {
+      margin-top: 2.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      animation: rise 0.75s 0.5s ease both;
     }
+    .feature strong { color: var(--ink); font-weight: 600; }
   </style>
 </head>
 <body>
   <header>
-    <div class="brand">Parcel</div>
-    <h1>Ship work, not slides</h1>
-    <p>Pick a lane. Upgrade when the team outgrows it.</p>
+    <div class="brand">Vibe</div>
+    <nav>
+      <a href="#">Product</a>
+      <a href="#">Docs</a>
+      <a href="#">Pricing</a>
+    </nav>
   </header>
-  <div class="tiers">
-    <article class="tier">
-      <h2>Solo</h2>
-      <div class="price">$0 <span>/ mo</span></div>
-      <ul>
-        <li>1 project</li>
-        <li>Basic previews</li>
-        <li>Community support</li>
-      </ul>
-      <button class="btn" type="button">Start free</button>
-    </article>
-    <article class="tier">
-      <h2>Studio</h2>
-      <div class="price">$29 <span>/ mo</span></div>
-      <ul>
-        <li>Unlimited projects</li>
-        <li>Live panel review</li>
-        <li>Priority render</li>
-      </ul>
-      <button class="btn" type="button">Choose Studio</button>
-    </article>
-    <article class="tier">
-      <h2>Org</h2>
-      <div class="price">$89 <span>/ mo</span></div>
-      <ul>
-        <li>SSO & audit log</li>
-        <li>Shared libraries</li>
-        <li>Dedicated support</li>
-      </ul>
-      <button class="btn" type="button">Talk to us</button>
-    </article>
-  </div>
+  <main>
+    <h1>Code at the speed of vibe</h1>
+    <p class="lead">An AI coding partner that turns rough ideas into working software — stay in flow from first sketch to ship.</p>
+    <button class="cta" type="button">Start vibing →</button>
+    <p class="feature"><strong>Agents · edits · previews</strong> — one canvas for the whole loop.</p>
+  </main>
 </body>
 </html>
