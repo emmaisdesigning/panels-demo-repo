@@ -1,0 +1,169 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Vibe — Minimal · Pricing</title>
+  <style>
+
+    @import url("https://fonts.googleapis.com/css2?family=Instrument+Sans:wght@400;500;600;700&display=swap");
+    :root {
+      --bg: #fafafa;
+      --bg-accent: #f0f0f0;
+      --ink: #111111;
+      --muted: #666666;
+      --brand: #111111;
+      --accent: #111111;
+      --cta-bg: #111111;
+      --cta-ink: #fafafa;
+      --nav: #555555;
+      --hero-glow: none;
+      --card: rgba(0,0,0,0.03);
+      --card-border: rgba(0,0,0,0.08);
+    }
+    * { box-sizing: border-box; margin: 0; }
+    html, body { height: 100%; }
+    body {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      color: var(--ink);
+      background:
+        var(--hero-glow),
+        linear-gradient(180deg, var(--bg-accent) 0%, var(--bg) 55%);
+      min-height: 100%;
+      display: flex;
+      flex-direction: column;
+      animation: fadeIn 0.7s ease both;
+    }
+    @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+    @keyframes rise { from { opacity: 0; transform: translateY(14px); } to { opacity: 1; transform: none; } }
+    header {
+      padding: 1.35rem 2rem;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      animation: rise 0.65s 0.05s ease both;
+    }
+    .brand {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 1.35rem;
+      font-weight: 700;
+      letter-spacing: -0.03em;
+      color: var(--brand);
+      text-decoration: none;
+    }
+    nav { display: flex; gap: 1.35rem; font-size: 0.9rem; color: var(--nav); }
+    nav a { color: inherit; text-decoration: none; }
+    nav a.is-active { color: var(--accent); font-weight: 600; }
+    main {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      padding: 2rem 2rem 3.5rem;
+      max-width: 920px;
+    }
+    h1 {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: clamp(2.2rem, 6vw, 3.6rem);
+      line-height: 1.05;
+      letter-spacing: -0.035em;
+      font-weight: 700;
+      margin-bottom: 1rem;
+      animation: rise 0.75s 0.15s ease both;
+    }
+    p.lead {
+      font-size: 1.08rem;
+      line-height: 1.55;
+      max-width: 34rem;
+      color: var(--muted);
+      margin-bottom: 1.75rem;
+      animation: rise 0.75s 0.28s ease both;
+    }
+    a.cta {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.55rem;
+      background: var(--cta-bg);
+      color: var(--cta-ink);
+      font-weight: 600;
+      padding: 0.85rem 1.3rem;
+      border-radius: 6px;
+      font-size: 0.95rem;
+      font-family: inherit;
+      text-decoration: none;
+      width: fit-content;
+      animation: rise 0.75s 0.4s ease both;
+    }
+    .feature {
+      margin-top: 2.25rem;
+      font-size: 0.88rem;
+      color: var(--muted);
+      letter-spacing: 0.01em;
+      animation: rise 0.75s 0.5s ease both;
+    }
+    .feature strong { color: var(--ink); font-weight: 600; }
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 1rem;
+      margin-top: 1.5rem;
+      animation: rise 0.75s 0.45s ease both;
+    }
+    .card {
+      background: var(--card);
+      border: 1px solid var(--card-border);
+      border-radius: 10px;
+      padding: 1.1rem 1.15rem;
+    }
+    .card h2 {
+      font-family: "Instrument Sans", system-ui, sans-serif;
+      font-size: 1.05rem;
+      margin-bottom: 0.45rem;
+    }
+    .card p { color: var(--muted); font-size: 0.92rem; line-height: 1.45; }
+    .card .price {
+      color: var(--ink);
+      font-size: 1.6rem;
+      font-weight: 700;
+      margin: 0.35rem 0 0.5rem;
+    }
+    .steps {
+      margin-top: 1.25rem;
+      padding-left: 1.2rem;
+      color: var(--muted);
+      display: grid;
+      gap: 0.65rem;
+      animation: rise 0.75s 0.45s ease both;
+    }
+    .steps strong { color: var(--ink); }
+    @media (max-width: 800px) {
+      .cards { grid-template-columns: 1fr; }
+      header { padding: 1rem 1.25rem; }
+      main { padding: 1.5rem 1.25rem 2.5rem; }
+    }
+  
+  </style>
+</head>
+<body>
+  <header>
+    <a class="brand" href="index.html">Vibe</a>
+    <nav>
+      <a href="product.html">Product</a>
+      <a href="docs.html">Docs</a>
+      <a href="pricing.html" class="is-active">Pricing</a>
+    </nav>
+  </header>
+  <main>
+    <h1>Simple plans</h1>
+    <p class="lead">Start free. Scale when the team is in flow.</p>
+    <a class="cta" href="product.html">Explore product →</a>
+    
+    
+      <div class="cards">
+        <article class="card"><h2>Hobby</h2><p class="price">$0</p><p>Solo experiments and weekend builds.</p></article>
+        <article class="card"><h2>Pro</h2><p class="price">$29</p><p>Unlimited agents for daily shipping.</p></article>
+        <article class="card"><h2>Team</h2><p class="price">$49</p><p>Shared directions and critique loops.</p></article>
+      </div>
+  </main>
+</body>
+</html>
