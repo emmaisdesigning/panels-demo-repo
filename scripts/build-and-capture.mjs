@@ -143,7 +143,7 @@ const PAGES = [
     title: "Home",
     file: "index.html",
     image: "home.png",
-    heading: "Code at the speed of vibe",
+    heading: "pineapples",
     lead: "An AI coding partner that turns rough ideas into working software — stay in flow from first sketch to ship.",
     cta: { href: "product.html", label: "Start vibing →" },
     feature:
