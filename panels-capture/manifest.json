@@ -1,0 +1,156 @@
+{
+  "version": 1,
+  "entryPageId": "home",
+  "viewport": {
+    "width": 1280,
+    "height": 800
+  },
+  "commit": "43e7832a995cb99e75796d2731a529e7088f3f4f",
+  "capturedAt": "2026-08-10T00:47:57.566Z",
+  "pages": [
+    {
+      "id": "home",
+      "title": "Home",
+      "file": "index.html",
+      "image": "home.png",
+      "hotspots": [
+        {
+          "x": 0.8422,
+          "y": 0.032,
+          "w": 0.0396,
+          "h": 0.0238,
+          "targetPageId": "product"
+        },
+        {
+          "x": 0.8987,
+          "y": 0.032,
+          "w": 0.025,
+          "h": 0.0238,
+          "targetPageId": "docs"
+        },
+        {
+          "x": 0.9406,
+          "y": 0.032,
+          "w": 0.0344,
+          "h": 0.0238,
+          "targetPageId": "pricing"
+        },
+        {
+          "x": 0.025,
+          "y": 0.5644,
+          "w": 0.1097,
+          "h": 0.059,
+          "targetPageId": "product"
+        }
+      ]
+    },
+    {
+      "id": "product",
+      "title": "Product",
+      "file": "product.html",
+      "image": "product.png",
+      "hotspots": [
+        {
+          "x": 0.025,
+          "y": 0.027,
+          "w": 0.0334,
+          "h": 0.0338,
+          "targetPageId": "home"
+        },
+        {
+          "x": 0.8987,
+          "y": 0.032,
+          "w": 0.025,
+          "h": 0.0238,
+          "targetPageId": "docs"
+        },
+        {
+          "x": 0.9406,
+          "y": 0.032,
+          "w": 0.0344,
+          "h": 0.0238,
+          "targetPageId": "pricing"
+        },
+        {
+          "x": 0.025,
+          "y": 0.5151,
+          "w": 0.1073,
+          "h": 0.059,
+          "targetPageId": "pricing"
+        }
+      ]
+    },
+    {
+      "id": "docs",
+      "title": "Docs",
+      "file": "docs.html",
+      "image": "docs.png",
+      "hotspots": [
+        {
+          "x": 0.025,
+          "y": 0.027,
+          "w": 0.0334,
+          "h": 0.0338,
+          "targetPageId": "home"
+        },
+        {
+          "x": 0.8417,
+          "y": 0.032,
+          "w": 0.0396,
+          "h": 0.0238,
+          "targetPageId": "product"
+        },
+        {
+          "x": 0.9406,
+          "y": 0.032,
+          "w": 0.0344,
+          "h": 0.0238,
+          "targetPageId": "pricing"
+        },
+        {
+          "x": 0.025,
+          "y": 0.5353,
+          "w": 0.1209,
+          "h": 0.059,
+          "targetPageId": "home"
+        }
+      ]
+    },
+    {
+      "id": "pricing",
+      "title": "Pricing",
+      "file": "pricing.html",
+      "image": "pricing.png",
+      "hotspots": [
+        {
+          "x": 0.025,
+          "y": 0.027,
+          "w": 0.0334,
+          "h": 0.0338,
+          "targetPageId": "home"
+        },
+        {
+          "x": 0.8404,
+          "y": 0.032,
+          "w": 0.0396,
+          "h": 0.0238,
+          "targetPageId": "product"
+        },
+        {
+          "x": 0.8969,
+          "y": 0.032,
+          "w": 0.025,
+          "h": 0.0238,
+          "targetPageId": "docs"
+        },
+        {
+          "x": 0.025,
+          "y": 0.4702,
+          "w": 0.1341,
+          "h": 0.059,
+          "targetPageId": "product"
+        }
+      ]
+    }
+  ]
+}
