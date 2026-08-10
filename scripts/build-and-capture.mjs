@@ -496,20 +496,13 @@ function writePages(workDir, variant) {
 
 async function main() {
   const playwright = loadPlaywright()
-  const scriptBackup = path.join("/tmp", "panels-build-and-capture.mjs")
-  fs.copyFileSync(path.join(REPO, "scripts", "build-and-capture.mjs"), scriptBackup)
+  const original = git(["branch", "--show-current"]) || "main"
 
   console.log("Building + capturing variants…")
 
   for (const variant of Object.values(VARIANTS)) {
-    const only = (process.env.ONLY_BRANCHES || "")
-      .split(",")
-      .map((s) => s.trim())
-      .filter(Boolean)
-    if (only.length && !only.includes(variant.branch)) {
-      continue
-    }
-
+    const only = (process.env.ONLY_BRANCHES || '').split(',').map(s => s.trim()).filter(Boolean)
+    if (only.length && !only.includes(variant.branch)) continue
     console.log(`\n→ ${variant.branch}`)
     git(["checkout", variant.branch])
     fs.rmSync(path.join(REPO, CAPTURE_DIR), { recursive: true, force: true })
@@ -550,11 +543,20 @@ async function main() {
     )
   }
 
-  // Capture script lives on main for regeneration docs.
+  // Keep scripts on main for docs
   git(["checkout", "main"])
   const scriptSrc = path.join(REPO, "scripts", "build-and-capture.mjs")
-  fs.mkdirSync(path.dirname(scriptSrc), { recursive: true })
-  fs.copyFileSync(scriptBackup, scriptSrc)
+  // scripts may not exist on main checkout — rewrite from this file's source via re-checkout
+  // After checkout main, scripts/ is gone unless committed on main. Commit script on main separately below.
+  if (!fs.existsSync(path.join(REPO, "scripts"))) {
+    fs.mkdirSync(path.join(REPO, "scripts"), { recursive: true })
+  }
+  // Re-copy from bold branch tip
+  const scriptBlob = git([
+    "show",
+    "emmaisdesigning-homepage-bold:scripts/build-and-capture.mjs",
+  ])
+  fs.writeFileSync(scriptSrc, scriptBlob)
   git(["add", "scripts/build-and-capture.mjs"])
   if (git(["status", "--porcelain"])) {
     git([
@@ -562,6 +564,14 @@ async function main() {
       "-m",
       "Add capture script for regenerating navigable screenshots.",
     ])
+  }
+
+  if (original !== "main") {
+    try {
+      git(["checkout", original])
+    } catch {
+      git(["checkout", "main"])
+    }
   }
 
   console.log("\nDone. Push with: git push origin --all")
